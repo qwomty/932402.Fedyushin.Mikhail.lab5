@@ -303,8 +303,14 @@ function initLab5() {
   });
 
   clearPlaylistBtn.addEventListener("click", function () {
-    clearError();
     const allItems = document.querySelectorAll("#playlist-list .playlist-item");
+
+    if (allItems.length === 0) {
+      showError("Плейлист уже пуст — удалять нечего.");
+      return;
+    }
+
+    clearError();
     allItems.forEach(function (item) {
       item.remove();
     });
